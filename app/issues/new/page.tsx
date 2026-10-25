@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation";
+import Spinner from "@/components/ui/Spinner";
 
 // Dynamically import SimpleMDE so it only loads on the client side
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
@@ -79,6 +80,7 @@ export default function NewIssueForm() {
         error.response?.data?.message || 
         error.message || 
         "Something went wrong. Please try again.";
+        console.log(error);
 
       toast.error("Submission failed", {
         description: errorMessage,
@@ -160,7 +162,12 @@ export default function NewIssueForm() {
               Reset
             </Button>
             <Button type="submit" form="form-rhf-demo" disabled={isSubmitting}>
-              {isSubmitting ? "Submitting..." : "Submit"}
+              {isSubmitting ?
+              (<>
+              submitting  <Spinner/>
+                </>) : 
+                ("Submit")}
+              
             </Button>
           </Field>
         </CardFooter>

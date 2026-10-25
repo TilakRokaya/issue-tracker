@@ -4,7 +4,7 @@ import {prisma} from "@/app/lib/prisma";
 
 const createIssueSchema=z.object({
     title:z.string().min(1).max(255),
-    description:z.string().min(1).max(255)
+    description:z.string().min(5).max(255)
 
 })
 
