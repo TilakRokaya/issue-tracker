@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation";
-import Spinner from "@/components/ui/Spinner";
+import Spinner from "@/components/Spinner";
 
 // Dynamically import SimpleMDE so it only loads on the client side
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {

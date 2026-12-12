@@ -1,0 +1,35 @@
+import { io } from "next/cache";
+import prisma from "../lib/prisma";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import IssueStatusBadge from "@/components/IssueStatusBadge"
+
+export default async function IssueTable(){
+    await io();
+    const issues=await prisma.issue.findMany()
+    return(
+        <div className="border-2 rounded-md  mx-4">
+        <Table>
+        <TableHeader>
+            <TableRow >
+                <TableHead className="font-bold text-xl">Issue </TableHead>
+                <TableHead className="font-bold text-xl hidden md:table-cell">Status </TableHead>
+                <TableHead className="font-bold text-xl hidden md:table-cell">Created </TableHead>
+            </TableRow>
+        </TableHeader>
+        <TableBody>
+            {issues.map((issue)=>(
+                <TableRow key={issue.id}>
+                    <TableCell>
+                        {issue.title}
+                        <div className="block md:hidden"><IssueStatusBadge status={issue.status}/></div>
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell"><IssueStatusBadge status={issue.status}/></TableCell>
+                    <TableCell className="hidden md:table-cell">{issue.createdAt.toDateString()}</TableCell>
+                </TableRow>
+            ))}
+        </TableBody>
+     </Table>
+        </div>
+    )
+
+}
