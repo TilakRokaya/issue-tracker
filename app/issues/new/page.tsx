@@ -29,6 +29,7 @@ import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation";
 import Spinner from "@/components/Spinner";
 
+
 // Dynamically import SimpleMDE so it only loads on the client side
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
   ssr: false,
@@ -48,6 +49,7 @@ const formSchema = z.object({
 type IssueForm = z.infer<typeof formSchema>;
 
 export default function NewIssueForm() {
+ 
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
@@ -92,7 +94,7 @@ export default function NewIssueForm() {
   }
 
   return (
-    <div className="mx-6">
+    <div className="mx-6 my-6">
       <Card className="w-full sm:max-w-md">
         <CardHeader>
           <CardTitle>Issue Report</CardTitle>

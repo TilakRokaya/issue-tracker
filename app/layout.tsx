@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./Navbar";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +31,9 @@ export default function RootLayout({ children,}:
     >
       <body className="min-h-full flex flex-col">
         <main>
+          <Suspense>
           <Navbar/>
+          </Suspense>
         {children}
         </main>
       </body>
