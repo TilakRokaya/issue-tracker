@@ -3,10 +3,12 @@ import prisma from "../lib/prisma";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import IssueStatusBadge from "@/components/IssueStatusBadge"
 import IssueAction from "./issueaction";
+import Link from "next/link";
 
 
 export default async function IssueTable(){
     await io();
+  
     const issues=await prisma.issue.findMany()
     return(
 
@@ -25,7 +27,9 @@ export default async function IssueTable(){
             {issues.map((issue)=>(
                 <TableRow key={issue.id}>
                     <TableCell>
+                        <Link href={`/issues/${issue.id}`}>
                         {issue.title}
+                        </Link>
                         <div className="block md:hidden"><IssueStatusBadge status={issue.status}/></div>
                     </TableCell>
                     <TableCell className="hidden md:table-cell"><IssueStatusBadge status={issue.status}/></TableCell>
