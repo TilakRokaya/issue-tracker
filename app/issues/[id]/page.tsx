@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import  IssueStatusBadge  from "@/components/IssueStatusBadge"
 import ReactMarkdown from 'react-markdown';
+import delay from "delay";
 
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export async function IssueContent({ params }: Props) {
+
   await io();
   const { id } = await params;
   const issueid = Number.parseInt(id, 10);
@@ -38,7 +40,8 @@ export async function IssueContent({ params }: Props) {
   );
 }
 
-export default function IssueDetail({ params }: Props) {
+export default async function IssueDetail({ params }: Props) {
+    await delay(2000)
   return (
     <>
       <Suspense>
