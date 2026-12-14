@@ -27,7 +27,7 @@ export default async function IssueTable(){
             {issues.map((issue)=>(
                 <TableRow key={issue.id}>
                     <TableCell>
-                        <Link href={`/issues/${issue.id}`}>
+                        <Link className="text-violet-500 hover:underline" href={`/issues/${issue.id}`}>
                         {issue.title}
                         </Link>
                         <div className="block md:hidden"><IssueStatusBadge status={issue.status}/></div>
