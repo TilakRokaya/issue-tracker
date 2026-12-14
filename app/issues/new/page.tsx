@@ -28,6 +28,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation";
 import Spinner from "@/components/Spinner";
+import delay from "delay";
 
 
 // Dynamically import SimpleMDE so it only loads on the client side
@@ -49,6 +50,7 @@ const formSchema = z.object({
 type IssueForm = z.infer<typeof formSchema>;
 
 export default function NewIssueForm() {
+  delay(3000)
  
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -63,6 +65,7 @@ export default function NewIssueForm() {
 
   // 🚀 Backend API Submission Handler using Axios
   async function onSubmit(data: IssueForm) {
+    delay(2000)
     setIsSubmitting(true);
     try {
       // Axios automatically stringifies the body and sets Content-Type to application/json

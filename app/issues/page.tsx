@@ -6,7 +6,7 @@ import { io } from "next/cache";
 export default async function Issuepage() {
   await io()
   
-  await delay(2000);
+
 
   return (
     <>
