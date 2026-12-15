@@ -6,6 +6,8 @@ import "react-loading-skeleton/dist/skeleton.css";
 
 export default function LoadingIssueDetailPage(){
     return(
+      <div className="grid grid-cols-1  md:grid-cols-2 ">
+        <div>
     <div className="mx-6 my-6">
       <Skeleton/>
       <div className="flex gap-4 my-2">
@@ -21,6 +23,12 @@ export default function LoadingIssueDetailPage(){
          <Skeleton count={3}/>
        
       </Card>
+      </div>
+      
+    </div>
+    <div className="my-6 w-25 mx-6 p-2 rounded-xl" >
+        <Skeleton/>
+      </div>
     </div>
     )
 }
