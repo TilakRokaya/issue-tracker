@@ -6,6 +6,8 @@ import { Suspense } from "react";
 import  IssueStatusBadge  from "@/components/IssueStatusBadge"
 import ReactMarkdown from 'react-markdown';
 import delay from "delay";
+import { Button } from "@base-ui/react/button";
+import Link from "next/link";
 
 
 interface Props {
@@ -25,6 +27,8 @@ export async function IssueContent({ params }: Props) {
 
   if (!issue) notFound();
   return (
+    <div className="grid grid-cols-1  md:grid-cols-2 ">
+      <div>
     <div className="mx-6 my-6">
       <h1 className="text-3xl font-bold">{issue?.title}</h1>
       <div className="flex gap-4 my-2">
@@ -36,6 +40,13 @@ export async function IssueContent({ params }: Props) {
           <ReactMarkdown>{issue.description}</ReactMarkdown>
         </div>
       </Card>
+    </div>
+    </div>
+    <div>
+      <Link href={`/issues/${issue.id}/edit`}>
+      <Button className="my-6 border-b-2  mx-6 p-2 bg-violet-500 rounded-xl">Edit Issue</Button>
+      </Link>
+    </div>
     </div>
   );
 }
