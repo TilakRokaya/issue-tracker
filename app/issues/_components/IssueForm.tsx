@@ -74,7 +74,10 @@ export default function IssueForm({issue}:Props) {
     setIsSubmitting(true);
     try {
       // Axios automatically stringifies the body and sets Content-Type to application/json
-      const response = await axios.post("/api/issues", data);
+     if(issue)
+      await axios.patch("/api/issues/" +issue.id,data)
+    else
+      await axios.post("/api/issues", data);
 
       toast.success("Issue reported successfully!", {
         description: "Thank you for helping us improve.",
@@ -115,7 +118,7 @@ export default function IssueForm({issue}:Props) {
             <FieldGroup>
               <Controller
                 name="title"
-               
+                defaultValue={issue?.title}
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
@@ -128,7 +131,7 @@ export default function IssueForm({issue}:Props) {
                       aria-invalid={fieldState.invalid}
                       placeholder="Issue title..."
                       autoComplete="off"
-                       defaultValue={issue?.title}
+                       
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -175,11 +178,8 @@ export default function IssueForm({issue}:Props) {
               Reset
             </Button>
             <Button type="submit" form="form-rhf-demo" disabled={isSubmitting}>
-              {isSubmitting ?
-              (<>
-              submitting  <Spinner/>
-                </>) : 
-                ("Submit")}
+              {issue?'update issue':'submit New Issue'} {' '}
+              {isSubmitting &&<Spinner/>}
               
             </Button>
           </Field>
