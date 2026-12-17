@@ -1,7 +1,6 @@
 "use client"
 
 import "easymde/dist/easymde.min.css";
-import dynamic from "next/dynamic";
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -30,13 +29,16 @@ import { useRouter } from "next/navigation";
 import Spinner from "@/components/Spinner";
 import delay from "delay";
 import { Issue } from "@/prisma/generated/client";
+import dynamic from "next/dynamic";
 
 
-
-// Dynamically import SimpleMDE so it only loads on the client side
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
   ssr: false,
+  loading: () => <div className="h-[200px] w-full rounded-md border bg-muted/30" />,
 });
+
+
+
 
 const formSchema = z.object({
   title: z

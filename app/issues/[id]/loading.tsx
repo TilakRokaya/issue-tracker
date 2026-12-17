@@ -26,8 +26,8 @@ export default function LoadingIssueDetailPage(){
       </div>
       
     </div>
-    <div className="my-6 w-25 mx-6 p-2 rounded-xl" >
-        <Skeleton/>
+    <div className="my-2 w-25 mx-6 p-2 " >
+        <Skeleton height={40}/>
       </div>
     </div>
     )

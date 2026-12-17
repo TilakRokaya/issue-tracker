@@ -7,7 +7,7 @@ import Link from "next/link";
 
 
 export default async function IssueTable(){
-    await io();
+    
   
     const issues=await prisma.issue.findMany()
     return(
