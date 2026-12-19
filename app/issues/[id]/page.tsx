@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import delay from "delay";
 import EditIssueDetail from "./EditIssueDetail";
 import EditIssueButton from "./EditIssueButton";
+import IssueDeleteButton from "./IssueDeleteButton";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -22,12 +23,13 @@ export async function IssueContent({ params }: Props) {
 
   if (!issue) notFound();
   return (
-    <div className="grid grid-cols-1  md:grid-cols-2 ">
-      <div>
+    <div className="grid grid-cols-1 gap-2  md:grid-cols-5 ">
+      <div className="md:col-span-4">
         <EditIssueDetail issue={issue} />
       </div>
-      <div>
+      <div className="flex flex-col gap-3 px-4 md:col-span-1 md:pr-4 ">
         <EditIssueButton issue={issue} />
+        <IssueDeleteButton issue={issue}/>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export default function EditIssueDetail({issue}:{issue:Issue}){
             <p>{issue?.createdAt.toDateString()}</p>
           </div>
           <Card className="p-6">
-            <div className="prose dark:prose-invert max-w-none prose-headings:my-2 prose-p:my-2 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+            <div className="prose dark:prose-invert max-w-full prose-headings:my-2 prose-p:my-2 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
               <ReactMarkdown>{issue.description}</ReactMarkdown>
             </div>
           </Card>
