@@ -34,7 +34,7 @@ import dynamic from "next/dynamic";
 
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
   ssr: false,
-  loading: () => <div className="h-[200px] w-full rounded-md border bg-muted/30" />,
+  loading: () => <div className=" w-full rounded-md border bg-muted/30" />,
 });
 
 
@@ -89,6 +89,7 @@ export default function IssueForm({issue}:Props) {
       // Clear the form after successful submission
       form.reset();
       router.push("/issues");
+      router.refresh();
     } catch (error: any) {
       // Axios error handling captures server error messages cleanly
       const errorMessage = 
