@@ -88,7 +88,7 @@ export default function IssueForm({issue}:Props) {
 
       // Clear the form after successful submission
       form.reset();
-      router.push("/issues");
+      router.push("/issues/lists");
       router.refresh();
     } catch (error: any) {
       // Axios error handling captures server error messages cleanly

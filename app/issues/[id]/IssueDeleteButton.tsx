@@ -30,7 +30,7 @@ function IssueDeleteButton({ issue }: Props) {
     try {
       setDeleting(true)
       await axios.delete("/api/issues/" + issue.id);
-      router.replace("/issues");
+      router.replace("/issues/lists");
       router.refresh();
     } catch (error) {
       setDeleting(false)

@@ -1,9 +1,8 @@
-import { io } from "next/cache";
-import prisma from "../lib/prisma";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import IssueStatusBadge from "@/components/IssueStatusBadge"
 import IssueAction from "./issueaction";
 import Link from "next/link";
+import prisma from "@/app/lib/prisma";
 
 
 export default async function IssueTable(){

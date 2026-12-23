@@ -6,12 +6,15 @@ import delay from "delay";
 import EditIssueDetail from "./EditIssueDetail";
 import EditIssueButton from "./EditIssueButton";
 import IssueDeleteButton from "./IssueDeleteButton";
+import { getServerSession } from "next-auth";
+import authOptions from "@/app/auth/authOptions";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
 export async function IssueContent({ params }: Props) {
+  const session=await getServerSession(authOptions)
   await io();
   const { id } = await params;
   const issueid = Number.parseInt(id, 10);
@@ -27,10 +30,10 @@ export async function IssueContent({ params }: Props) {
       <div className="md:col-span-4">
         <EditIssueDetail issue={issue} />
       </div>
-      <div className="flex flex-col gap-3 px-4 md:col-span-1 md:pr-4 ">
+      {session &&<div className="flex flex-col gap-3 px-4 md:col-span-1 md:pr-4 ">
         <EditIssueButton issue={issue} />
         <IssueDeleteButton issue={issue}/>
-      </div>
+      </div>}
     </div>
   );
 }

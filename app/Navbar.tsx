@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Skeleton from "react-loading-skeleton";
 
 export default function Navbar() {
 
@@ -38,7 +39,7 @@ const NavLinks= ()=>{
 
   const link = [
     { label: "Dashboard", href: "/dashboard" },
-    { label: "Issues", href: "/issues" },
+    { label: "Issues", href: "/issues/lists" },
   ];
   return(
     <>
@@ -67,11 +68,12 @@ const AuthStatus = () => {
   const { status, data: session } = useSession();
   return (
     <>
+    {status==='loading' && <Skeleton width='3rem'/>}
       {status === "authenticated" && (
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="ghost" size="icon" className="rounded-full">
+              <Button variant="ghost" size="icon" className="rounded-full ">
                 <Avatar className="cursor-pointer">
                   <AvatarImage src={session.user!.image!} alt="?" />
                   <AvatarFallback>LR</AvatarFallback>
@@ -93,7 +95,9 @@ const AuthStatus = () => {
       )}
       
       {status === "unauthenticated" && (
-        <Link href="/api/auth/signin" className="nav-link">Login</Link>
+        
+        <Link href="/api/auth/signin" className="nav-link ">Login</Link>
+        
       )}
     </>
   );
