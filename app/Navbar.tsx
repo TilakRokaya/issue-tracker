@@ -27,7 +27,7 @@ export default function Navbar() {
         </div>
 
         <div>
-          <AuthStatus />
+          <AuthStatus  />
         </div>
       </div>
     </nav>
@@ -73,8 +73,8 @@ const AuthStatus = () => {
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="ghost" size="icon" className="rounded-full ">
-                <Avatar className="cursor-pointer">
+              <Button variant="ghost" size="icon" className="rounded-full size-6">
+                <Avatar className="cursor-pointer ">
                   <AvatarImage src={session.user!.image!} alt="?" />
                   <AvatarFallback>LR</AvatarFallback>
                 </Avatar>
