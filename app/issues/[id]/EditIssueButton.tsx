@@ -8,7 +8,7 @@ export default function EditIssueButton({issue}:{issue:Issue}){
         <>
         <Link href={`/issues/edit/${issue.id}`} className="w-full">
          
-          <Button className=" flex w-full rounded-xl border-b-2 bg-blue-600 items-center justify-center text-white p-2 text-sm md:mt-6 ">
+          <Button className=" flex w-full rounded-xl border-b-2 bg-blue-600 items-center justify-center text-white p-2 text-sm ">
            <FaRegEdit className="mx-1 my-1" />
             Edit Issue
           </Button>

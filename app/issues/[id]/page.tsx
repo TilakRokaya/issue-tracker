@@ -8,6 +8,7 @@ import EditIssueButton from "./EditIssueButton";
 import IssueDeleteButton from "./IssueDeleteButton";
 import { getServerSession } from "next-auth";
 import authOptions from "@/app/auth/authOptions";
+import AssignSelect from "./AssignSelect";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -31,6 +32,7 @@ export async function IssueContent({ params }: Props) {
         <EditIssueDetail issue={issue} />
       </div>
       {session &&<div className="flex flex-col gap-3 px-4 md:col-span-1 md:pr-4 ">
+        <AssignSelect/>
         <EditIssueButton issue={issue} />
         <IssueDeleteButton issue={issue}/>
       </div>}
