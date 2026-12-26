@@ -57,7 +57,7 @@ function AssignSelect({ issue }: { issue: Issue }) {
             <SelectItem key={user.id} value={user.id}>
               {user.name}
             </SelectItem>
-          ))}
+          ))} 
         </SelectGroup>
       </SelectContent>
     </Select>
