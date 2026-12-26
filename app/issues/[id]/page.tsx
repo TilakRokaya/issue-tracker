@@ -32,7 +32,11 @@ export async function IssueContent({ params }: Props) {
         <EditIssueDetail issue={issue} />
       </div>
       {session &&<div className="flex flex-col gap-3 px-4 md:col-span-1 md:pr-4 ">
+<<<<<<< HEAD
         <AssignSelect/>
+=======
+        <AssignSelect issue={issue}/>
+>>>>>>> AssignUser
         <EditIssueButton issue={issue} />
         <IssueDeleteButton issue={issue}/>
       </div>}

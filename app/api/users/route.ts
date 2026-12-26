@@ -1,9 +1,15 @@
 import prisma from "@/app/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
+<<<<<<< HEAD
 export  async function GET(request:NextRequest){
     const users=await prisma.user.findMany({
         orderBy:{name:'asc'}
     })
     return NextResponse.json(users)
+=======
+export async function GET(request:NextRequest){
+    const users=await prisma.user.findMany({orderBy:{name:'asc'}})
+    return NextResponse.json(users);
+>>>>>>> AssignUser
 }

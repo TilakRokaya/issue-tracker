@@ -25,6 +25,7 @@ export default function LoadingIssueDetailPage() {
       <div className="flex min-w-0 flex-col gap-3 px-4 md:col-span-1 md:px-0 md:pr-4 mt-6">
         <Skeleton height={44} borderRadius={12} />
         <Skeleton height={44} borderRadius={12} />
+        <Skeleton height={44} borderRadius={12} />
       </div>
     </div>
   );
