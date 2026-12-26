@@ -33,7 +33,7 @@ function AssignSelect({ issue }: { issue: Issue }) {
     defaultValue={issue.assignedToUserId}
       onValueChange={async (userId) => {
         try {
-          await axios.patch("/xapi/issues/" + issue.id, {
+          await axios.patch("/api/issues/" + issue.id, {
             assignedToUserId: userId,
           });
           toast.success("Changes saved");
