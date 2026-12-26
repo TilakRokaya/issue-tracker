@@ -1,37 +1,57 @@
-'use client'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Skeleton } from '@/components/ui/skeleton'
-import { User } from '@/prisma/generated/client'
-import { useQuery } from '@tanstack/react-query'
-import axios from 'axios'
+"use client";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Issue, User } from "@/prisma/generated/client";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
-function AssignSelect() {
- const{data:users,error,isLoading}= useQuery<User[]>({
-    queryKey:['users'],
-    queryFn:()=> axios.get('/api/users').then(res=>res.data),
-    staleTime:60*1000 ,//equals to 60s
-    retry:3
-  
-  })
+function AssignSelect({ issue }: { issue: Issue }) {
+  const {
+    data: users,
+    error,
+    isLoading,
+  } = useQuery<User[]>({
+    queryKey: ["users"],
+    queryFn: () => axios.get("/api/users").then((res) => res.data),
+    staleTime: 60 * 1000, //equals to 60s
+    retry: 3,
+  });
 
-  if (isLoading) return <Skeleton/>
-  if(error) return null   
+  if (isLoading) return <Skeleton />;
+  if (error) return null;
   return (
-    <Select >
-      <SelectTrigger className='flex w-full mt-6'>
-        <SelectValue >Assign User..</SelectValue>
-
+    <Select
+    defaultValue={issue.assignedToUserId}
+      onValueChange={(userId) => {
+        axios.patch("/api/issues/" + issue.id, { assignedToUserId: userId });
+      }}
+    >
+      <SelectTrigger className="flex w-full mt-6">
+        <SelectValue>
+          {(userId) => users?.find((user) => user.id === userId)?.name ?? "Assign..."}
+        </SelectValue>
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>user..</SelectLabel>
-          {users?.map((user)=>(
-             <SelectItem key={user.id} value={user.id}>{user.name}</SelectItem>
+          <SelectLabel>Suggestions</SelectLabel>
+          <SelectItem value={null}>Unassigned</SelectItem>
+          {users?.map((user) => (
+            <SelectItem key={user.id} value={user.id}>
+              {user.name}
+            </SelectItem>
           ))}
         </SelectGroup>
       </SelectContent>
     </Select>
-  )
+  );
 }
 
-export default AssignSelect
+export default AssignSelect;
