@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Issue, User } from "@/prisma/generated/client";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { toast } from "sonner";
 
 function AssignSelect({ issue }: { issue: Issue }) {
   const {
@@ -30,8 +31,15 @@ function AssignSelect({ issue }: { issue: Issue }) {
   return (
     <Select
     defaultValue={issue.assignedToUserId}
-      onValueChange={(userId) => {
-        axios.patch("/api/issues/" + issue.id, { assignedToUserId: userId });
+      onValueChange={async (userId) => {
+        try {
+          await axios.patch("/xapi/issues/" + issue.id, {
+            assignedToUserId: userId,
+          });
+          toast.success("Changes saved");
+        } catch {
+          toast.error("Changes could not be saved");
+        }
       }}
     >
       <SelectTrigger className="flex w-full mt-6">

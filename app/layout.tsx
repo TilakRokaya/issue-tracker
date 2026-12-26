@@ -5,6 +5,7 @@ import Navbar from "./Navbar";
 import { Suspense } from "react";
 import AuthProvider from "./auth/Provider";
 import QueryClientProvider from "./QueryClientProvider";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,7 @@ export default function RootLayout({
         <main>{children}</main>
         </AuthProvider>
         </QueryClientProvider>
+        <Toaster richColors />
       </body>
     </html>
   );
