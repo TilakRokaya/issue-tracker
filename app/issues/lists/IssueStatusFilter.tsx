@@ -23,8 +23,14 @@ function IssueStatusFilter() {
   const router=useRouter()
   return (
     <Select items={statuses} onValueChange={(status)=>{
-      const query=status?`?status=${status}`:''
-      router.push('/issues/lists'+query)
+      const params = new URLSearchParams();
+      if (status) params.set("status", String(status));
+
+      const orderBy = new URLSearchParams(window.location.search).get("orderBy");
+      if (orderBy) params.set("orderBy", orderBy);
+
+      const query = params.toString();
+      router.push("/issues/lists" + (query ? `?${query}` : ""));
     }}>
       <SelectTrigger>
         <SelectValue placeholder='select the status'/>

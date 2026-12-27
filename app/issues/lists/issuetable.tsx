@@ -10,14 +10,28 @@ import IssueStatusBadge from "@/components/IssueStatusBadge";
 import IssueAction from "./issueaction";
 import Link from "next/link";
 import { Issue } from "@/prisma/generated/client";
+import {  ArrowUp } from "lucide-react";
 
-interface Props{
-    issues:Issue[]
+interface Props {
+  issues: Issue[];
+  searchParams: { status?: string; orderBy?: keyof Issue };
 }
 
+const columns: { label: string; value: keyof Issue; className?: string }[] = [
+  { label: "Issue", value: "title" },
+  {
+    label: "Status",
+    value: "status",
+    className: "font-bold text-lg hidden md:table-cell",
+  },
+  {
+    label: "Created",
+    value: "createdAt",
+    className: "font-bold text-lg hidden md:table-cell ",
+  },
+];
 
-export default async function IssueTable({issues}:Props) {
-  
+export default async function IssueTable({ issues, searchParams }: Props) {
   return (
     <div>
       <IssueAction />
@@ -25,13 +39,18 @@ export default async function IssueTable({issues}:Props) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="font-bold text-lg">Issue </TableHead>
-              <TableHead className="font-bold text-lg hidden md:table-cell">
-                Status{" "}
-              </TableHead>
-              <TableHead className="font-bold text-lg hidden md:table-cell">
-                Created{" "}
-              </TableHead>
+              {columns.map((column) => (
+                <TableHead key={column.value} className="font-bold text-lg">
+                  <Link
+                    href={{
+                      query: { ...searchParams, orderBy : column.value }
+                    }}
+                  >
+                    {column.label}
+                  </Link>
+                  {column.value===searchParams.orderBy && <ArrowUp className="inline"/>}
+                </TableHead>
+              ))}
             </TableRow>
           </TableHeader>
           <TableBody>

@@ -4,15 +4,17 @@ import delay from "delay";
 import { io } from "next/cache";
 import { Status } from "@/prisma/generated/enums";
 import prisma from "@/app/lib/prisma";
+import { Issue } from "@/prisma/generated/client";
 
 interface Props {
-  searchParams: Promise<{ status?: Status }>;
+  searchParams: Promise<{ status?: Status ,orderBy?: keyof Issue }>;
 }
 
 export default async function Issuepage({ searchParams }: Props) {
   await io()
   
-  const { status: statusParam } = await searchParams;
+  const params = await searchParams;
+  const statusParam = params.status;
   const statuses = Object.values(Status);
   const status =
     statusParam && statuses.includes(statusParam) ? statusParam : undefined;
@@ -25,7 +27,7 @@ export default async function Issuepage({ searchParams }: Props) {
   return (
     <>
       <Suspense>
-        <IssueTable issues={issues}/>
+        <IssueTable issues={issues} searchParams={params} />
         
       </Suspense>
       
