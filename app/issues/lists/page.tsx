@@ -20,8 +20,15 @@ export default async function Issuepage({ searchParams }: Props) {
     statusParam && statuses.includes(statusParam) ? statusParam : undefined;
   console.log(statuses);
 
+  const sortableColumns: (keyof Issue)[] = ["title", "status", "createdAt"];
+  const orderBy =
+    params.orderBy && sortableColumns.includes(params.orderBy)
+      ? { [params.orderBy]: "asc" as const }
+      : undefined;
+
   const issues = await prisma.issue.findMany({
     where: { status },
+    orderBy,
   });
 
   return (
