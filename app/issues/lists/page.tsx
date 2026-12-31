@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 import IssueTable from "./issuetable";
-import delay from "delay";
 import { io } from "next/cache";
 import { Status } from "@/prisma/generated/enums";
 import prisma from "@/app/lib/prisma";
 import { Issue } from "@/prisma/generated/client";
+import { PaginationDemo } from "@/components/Pagination";
 
 interface Props {
-  searchParams: Promise<{ status?: Status ,orderBy?: keyof Issue }>;
+  searchParams: Promise<{ status?: Status ,orderBy?: keyof Issue,page:string }>;
 }
 
 export default async function Issuepage({ searchParams }: Props) {
@@ -26,16 +26,23 @@ export default async function Issuepage({ searchParams }: Props) {
       ? { [params.orderBy]: "asc" as const }
       : undefined;
 
+      const page=parseInt(params.page)||1;
+      const pagesize=10;
+
   const issues = await prisma.issue.findMany({
     where: { status },
     orderBy,
+    skip:(page-1)*pagesize,
+    take: pagesize 
   });
+
+  const issueCount=await prisma.issue.count({where:{status}})
 
   return (
     <>
       <Suspense>
         <IssueTable issues={issues} searchParams={params} />
-        
+        <PaginationDemo pageSize={pagesize} currentPage={page} itemCount={issueCount}/>
       </Suspense>
       
     </>

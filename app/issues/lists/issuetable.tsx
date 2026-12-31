@@ -40,7 +40,7 @@ export default async function IssueTable({ issues, searchParams }: Props) {
           <TableHeader>
             <TableRow>
               {columns.map((column) => (
-                <TableHead key={column.value} className="font-bold text-lg">
+                <TableHead key={column.value} className={column.className}>
                   <Link
                     href={{
                       query: { ...searchParams, orderBy : column.value }
